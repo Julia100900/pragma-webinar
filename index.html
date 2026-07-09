@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Реєстрація на вебінар — Pragma Agency</title>
+
+  <style>
+    :root {
+      --beige: #F4E8D8;
+      --beige-2: #FFF7EA;
+      --blue: #A9DFF7;
+      --blue-deep: #2A6F97;
+      --neon: #B8FF3C;
+      --neon-2: #7CFFCB;
+      --text: #151515;
+      --muted: #645E55;
+      --white: #FFFDF8;
+      --card: rgba(255, 253, 248, 0.78);
+      --border: rgba(21, 21, 21, 0.12);
+      --shadow: 0 24px 80px rgba(42, 111, 151, 0.22);
+      --radius: 30px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, Manrope, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(169, 223, 247, 0.9), transparent 34%),
+        radial-gradient(circle at 84% 18%, rgba(184, 255, 60, 0.42), transparent 24%),
+        linear-gradient(135deg, var(--beige), var(--beige-2) 48%, #E9F8FF 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      z-index: -1;
+      filter: blur(10px);
+      opacity: 0.48;
+    }
+
+    body::before {
+      left: -170px;
+      bottom: -120px;
+      background: var(--blue);
+    }
+
+    body::after {
+      right: -150px;
+      bottom: 2%;
+      background: #D8C4AA;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 46px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #111, var(--blue-deep));
+      box-shadow: 0 10px 30px rgba(21, 21, 21, 0.18);
+      position: relative;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 10px;
+      background: var(--neon);
+      box-shadow: 0 0 24px rgba(184, 255, 60, 0.95);
+    }
+
+    .nav-pill {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.38);
+      color: var(--muted);
+      font-size: 14px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.03fr) minmax(360px, 0.76fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.54);
+      border: 1px solid var(--border);
+      color: var(--blue-deep);
+      font-weight: 850;
+      font-size: 14px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .eyebrow-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--neon);
+      box-shadow: 0 0 16px rgba(184, 255, 60, 1);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(44px, 7vw, 84px);
+      line-height: 0.92;
+      letter-spacing: -0.075em;
+      max-width: 850px;
+    }
+
+    .gradient-word {
+      background: linear-gradient(90deg, var(--blue-deep), #111, #80AA00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 24px 0 0;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.35;
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+      max-width: 780px;
+    }
+
+    .mini-card {
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.44);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+      margin-bottom: 4px;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(22px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-card::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 230px;
+      height: 230px;
+      background: rgba(184, 255, 60, 0.42);
+      filter: blur(12px);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .form-head {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 18px;
+    }
+
+    .form-head h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .form-head p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.42;
+      font-size: 15px;
+    }
+
+    form {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 13px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    label,
+    .label {
+      font-size: 13px;
+      font-weight: 850;
+      color: rgba(21, 21, 21, 0.82);
+    }
+
+    input {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid rgba(21, 21, 21, 0.13);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text);
+      border-radius: 17px;
+      padding: 0 15px;
+      outline: none;
+      font-size: 16px;
+      transition: 0.2s ease;
+    }
+
+    input::placeholder {
+      color: rgba(95, 90, 83, 0.62);
+    }
+
+    input:focus {
+      border-color: rgba(42, 111, 151, 0.58);
+      box-shadow: 0 0 0 5px rgba(169, 223, 247, 0.42);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .gmail-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      min-height: 50px;
+      border: 1px solid rgba(21, 21, 21, 0.13);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 17px;
+      overflow: hidden;
+      transition: 0.2s ease;
+    }
+
+    .gmail-wrap:focus-within {
+      border-color: rgba(42, 111, 151, 0.58);
+      box-shadow: 0 0 0 5px rgba(169, 223, 247, 0.42);
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .gmail-wrap input {
+      min-height: 48px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      padding-right: 4px;
+    }
+
+    .gmail-wrap input:focus {
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .suffix {
+      padding: 0 14px 0 8px;
+      color: var(--blue-deep);
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .hint {
+      margin: -2px 0 0;
+      color: rgba(95, 90, 83, 0.72);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .date-options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .date-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .date-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .date-option span {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      padding: 0 16px;
+      border: 1px solid rgba(21, 21, 21, 0.13);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 17px;
+      font-size: 16px;
+      font-weight: 820;
+      transition: 0.2s ease;
+    }
+
+    .date-option span::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2px solid rgba(42, 111, 151, 0.44);
+      background: rgba(255, 255, 255, 0.6);
+      transition: 0.2s ease;
+      flex: 0 0 auto;
+    }
+
+    .date-option input:checked + span {
+      border-color: rgba(42, 111, 151, 0.55);
+      background: linear-gradient(135deg, rgba(169, 223, 247, 0.72), rgba(184, 255, 60, 0.28));
+      box-shadow: 0 0 0 5px rgba(169, 223, 247, 0.28);
+    }
+
+    .date-option input:checked + span::after {
+      border-color: #111;
+      background: var(--neon);
+      box-shadow: inset 0 0 0 4px #111, 0 0 18px rgba(184, 255, 60, 0.9);
+    }
+
+    .submit {
+      margin-top: 6px;
+      min-height: 58px;
+      border: 0;
+      border-radius: 18px;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 20% 10%, #FFFFFF, transparent 18%),
+        linear-gradient(135deg, var(--neon), var(--neon-2));
+      color: #101010;
+      font-size: 17px;
+      font-weight: 950;
+      letter-spacing: -0.03em;
+      box-shadow:
+        0 0 24px rgba(184, 255, 60, 0.82),
+        0 18px 42px rgba(42, 111, 151, 0.28);
+      transition: 0.2s ease;
+    }
+
+    .submit:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 36px rgba(184, 255, 60, 1),
+        0 22px 52px rgba(42, 111, 151, 0.36);
+    }
+
+    .fineprint {
+      text-align: center;
+      color: rgba(95, 90, 83, 0.78);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .section {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 0.82fr 1fr;
+      gap: 18px;
+    }
+
+    .big-card,
+    .list-card {
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.43);
+      backdrop-filter: blur(18px);
+    }
+
+    .big-card h3,
+    .list-card h3 {
+      margin: 0 0 12px;
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: -0.055em;
+    }
+
+    .big-card p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .bullets {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bullets li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .bullets li::before {
+      content: "✦";
+      color: var(--blue-deep);
+      font-weight: 950;
+    }
+
+    .toast {
+      display: none;
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      width: min(540px, calc(100% - 28px));
+      background: rgba(21, 21, 21, 0.92);
+      color: #fff;
+      border-radius: 20px;
+      padding: 15px 18px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+      z-index: 20;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .toast.show {
+      display: block;
+      animation: toast-in 0.25s ease both;
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 12px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        order: -1;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        margin-bottom: 22px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        width: min(100% - 22px, 1120px);
+        padding-top: 14px;
+      }
+
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-pill {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .logo-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .form-card,
+      .big-card,
+      .list-card {
+        border-radius: 24px;
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      .subtitle {
+        font-size: 18px;
+      }
+
+      .gmail-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .suffix {
+        padding: 0 15px 12px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <nav class="nav">
+      <div class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Pragma Agency</span>
+      </div>
+      <div class="nav-pill">безкоштовний вебінар • обери дату</div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Реєстрація відкрита
+        </div>
+
+        <h1>
+          Вебінар по <span class="gradient-word">сторітеллу</span> для контенту, який продає
+        </h1>
+
+        <p class="subtitle">
+          Розберемо, як писати історії, сенси й пости так, щоб люди впізнавали себе,
+          дочитували, довіряли і хотіли прийти до тебе в заявку.
+        </p>
+
+        <div class="hero-grid">
+          <div class="mini-card">
+            <strong>0 грн</strong>
+            <span>участь безкоштовна</span>
+          </div>
+          <div class="mini-card">
+            <strong>3 дати</strong>
+            <span>обери зручний час</span>
+          </div>
+          <div class="mini-card">
+            <strong>live</strong>
+            <span>від Pragma Agency</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="form-card" id="register">
+        <div class="form-head">
+          <h2>Реєстрація</h2>
+          <p>Заповни форму — і ми надішлемо тобі деталі вебінару.</p>
+        </div>
+
+        <!-- 
+          ТУТ ТРЕБА ЗАМІНИТИ:
+          1. GOOGLE_FORM_ACTION_URL в JS внизу.
+          2. entry.1111111111 / entry.2222222222 / entry.3333333333 / entry.4444444444
+             на свої entry-поля з Google Form.
+        -->
+
+        <form id="webinarForm" method="POST" target="hidden_iframe">
+          <div class="field">
+            <label for="name">Як тебе звати?</label>
+            <input id="name" type="text" placeholder="Наприклад, Юля" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="telegram">Твій нік в ТГ</label>
+            <input id="telegram" type="text" placeholder="@username або номер телефону" required />
+          </div>
+
+          <div class="field">
+            <label for="gmailName">Твоя пошта</label>
+            <div class="gmail-wrap">
+              <input id="gmailName" type="text" placeholder="твоя.пошта" autocomplete="email" required />
+              <span class="suffix">@gmail.com</span>
+            </div>
+            <p class="hint">Введи тільки частину до @ — сайт автоматично додасть @gmail.com.</p>
+          </div>
+
+          <div class="field">
+            <div class="label">Обери дату та час вебінару</div>
+
+            <div class="date-options">
+              <label class="date-option">
+                <input type="radio" name="dateChoice" value="10.07, 19:00" required />
+                <span>10.07, 19:00</span>
+              </label>
+
+              <label class="date-option">
+                <input type="radio" name="dateChoice" value="11.07, 13:00" required />
+                <span>11.07, 13:00</span>
+              </label>
+
+              <label class="date-option">
+                <input type="radio" name="dateChoice" value="12.07, 13:00" required />
+                <span>12.07, 13:00</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Сюди сайт передає дані в Google Form. Замінити name="entry..." на свої ID -->
+          <input type="hidden" id="gf_name" name="entry.2050196454" />
+          <input type="hidden" id="gf_telegram" name="entry.821061621" />
+          <input type="hidden" id="gf_email" name="entry.522963864" />
+          <input type="hidden" id="gf_date" name="entry.2130278320" />
+
+          <button class="submit" type="submit">Зареєструватися ✨</button>
+
+          <p class="fineprint">
+            Після реєстрації ми напишемо тобі в Telegram або на пошту.
+          </p>
+        </form>
+
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="big-card">
+        <h3>Для кого цей вебінар</h3>
+        <p>
+          Для SMM-початківців, експертів, власників особистого бренду і всіх, хто хоче
+          перестати писати “просто корисний контент” і почати створювати тексти, які ведуть до заявки.
+        </p>
+      </div>
+
+      <div class="list-card">
+        <h3>Що розберемо</h3>
+        <ul class="bullets">
+          <li>чому контент не чіпляє, навіть якщо він корисний;</li>
+          <li>як заходити з болю, а не з нудної теорії;</li>
+          <li>як сторітелл прогріває до покупки;</li>
+          <li>як писати так, щоб людина думала: “блін, це про мене”.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">
+    Дякуємо за реєстрацію ❤️‍🔥 Ми надішлемо тобі деталі вебінару.
+  </div>
+
+  <script>
+    /*
+      ВСТАВ СЮДИ СВОЮ GOOGLE FORM ACTION URL.
+      Має виглядати так:
+      https://docs.google.com/forms/d/e/ТВІЙ_FORM_ID/formResponse
+    */
+    const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdyzoXSPogOzF91fQOcBdhJS47O92VrHjNbhvs5haJOZ-7S0w/formResponse";
+
+    const form = document.getElementById("webinarForm");
+    const toast = document.getElementById("toast");
+
+    form.action = GOOGLE_FORM_ACTION_URL;
+
+    function cleanTelegram(value) {
+      const trimmed = value.trim();
+
+      if (!trimmed) return "";
+
+      if (trimmed.startsWith("@") || trimmed.startsWith("+") || trimmed.startsWith("http")) {
+        return trimmed;
+      }
+
+      return "@" + trimmed.replace(/^@/, "");
+    }
+
+    function cleanGmail(value) {
+      const raw = value.trim().replace(/\s/g, "");
+
+      if (!raw) return "";
+
+      const beforeAt = raw.split("@")[0];
+
+      return beforeAt + "@gmail.com";
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 5200);
+    }
+
+    form.addEventListener("submit", function (event) {
+      const selectedDate = document.querySelector('input[name="dateChoice"]:checked');
+
+      document.getElementById("gf_name").value = document.getElementById("name").value.trim();
+      document.getElementById("gf_telegram").value = cleanTelegram(document.getElementById("telegram").value);
+      document.getElementById("gf_email").value = cleanGmail(document.getElementById("gmailName").value);
+      document.getElementById("gf_date").value = selectedDate ? selectedDate.value : "";
+
+      if (!GOOGLE_FORM_ACTION_URL.includes("docs.google.com/forms") || GOOGLE_FORM_ACTION_URL.includes("PASTE_YOUR_FORM_ID_HERE")) {
+        event.preventDefault();
+        showToast("Спочатку встав Google Form action URL і entry-поля в коді 🙏");
+        return;
+      }
+
+      showToast("Дякуємо за реєстрацію ❤️‍🔥 Ми надішлемо тобі деталі вебінару.");
+
+      setTimeout(() => {
+        form.reset();
+      }, 900);
+    });
+  </script>
+</body>
+</html>
